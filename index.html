@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Evos Icaanz · Anatomi Interaktif</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER BIRU */
+    .header {
+      background: #1a5f9c;  /* biru tegas */
+      color: white;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 6px 14px rgba(0, 20, 40, 0.08);
+    }
+
+    .header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      word-break: break-word;
+    }
+
+    .header .subhead {
+      font-size: 1.1rem;
+      margin-top: 6px;
+      opacity: 0.9;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header .subhead i {
+      font-style: normal;
+      background: rgba(255,255,255,0.15);
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+    }
+
+    /* MAIN CONTENT */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      flex: 1;
+    }
+
+    .interactive-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    /* BAGIAN KIRI: SVG MANUSIA */
+    .figure-area {
+      flex: 1 1 380px;
+      min-width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .figure-card {
+      background: #f9fbfd;
+      border-radius: 32px;
+      padding: 1.8rem 1rem 1.5rem;
+      box-shadow: 0 15px 30px -10px rgba(0, 35, 70, 0.08);
+      border: 1px solid #eef2f6;
+      width: 100%;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .figure-card:hover {
+      box-shadow: 0 20px 35px -8px rgba(26, 95, 156, 0.12);
+    }
+
+    .figure-card svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 540px;
+      margin: 0 auto;
+      cursor: default;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.02));
+    }
+
+    .instruction {
+      margin-top: 18px;
+      color: #3a5670;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #ecf3fa;
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      backdrop-filter: blur(2px);
+      border: 1px solid #cdddec;
+    }
+
+    .instruction::before {
+      content: "👆";
+      font-size: 1.2rem;
+    }
+
+    /* BAGIAN KANAN: PANEL INFORMASI */
+    .info-area {
+      flex: 1 1 360px;
+      min-width: 300px;
+    }
+
+    .info-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 15px 30px -8px rgba(0, 30, 60, 0.06);
+      border: 1px solid #e9edf2;
+      height: 100%;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .info-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      border-bottom: 2px solid #dce5ed;
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .info-header h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #1a3b55;
+      letter-spacing: -0.01em;
+    }
+
+    .info-header .badge {
+      background: #1a5f9c;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-left: auto;
+    }
+
+    .info-description {
+      color: #1e2f3f;
+      line-height: 1.7;
+      font-size: 1.1rem;
+      margin-bottom: 1.8rem;
+      min-height: 120px;
+    }
+
+    .info-fact {
+      background: #f2f7fd;
+      padding: 1.2rem 1.4rem;
+      border-radius: 20px;
+      border-left: 6px solid #1a5f9c;
+      color: #113750;
+      font-weight: 450;
+      font-size: 1rem;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .placeholder-text {
+      opacity: 0.75;
+      font-style: italic;
+    }
+
+    /* SVG INTERACTIVE STYLES */
+    .body-part {
+      fill: #cbdae6;
+      stroke: #2c577c;
+      stroke-width: 2.2;
+      transition: fill 0.25s ease, stroke 0.2s, transform 0.1s;
+      cursor: pointer;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .body-part:hover {
+      fill: #a7bedb;
+      stroke: #1a5f9c;
+      stroke-width: 3;
+      filter: brightness(1.02);
+    }
+
+    .body-part.active {
+      fill: #f9d56e !important;
+      stroke: #b16e00 !important;
+      stroke-width: 3.5;
+      filter: drop-shadow(0 0 6px rgba(249, 213, 110, 0.5));
+    }
+
+    /* bagian yang lebih gelap untuk kontras */
+    .body-part[data-part="chest"]:hover,
+    .body-part[data-part="abdomen"]:hover {
+      fill: #b2c7dd;
+    }
+
+    /* label kecil di SVG (opsional, tidak terlalu ramai) */
+    .label-badge {
+      font-size: 10px;
+      fill: #1e3b5a;
+      font-weight: 600;
+      pointer-events: none;
+      text-anchor: middle;
+      opacity: 0.75;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: #5f7d9c;
+      border-top: 1px solid #e2eaf2;
+      font-size: 0.9rem;
+      background: #fafcff;
+    }
+
+    /* responsif */
+    @media (max-width: 700px) {
+      .header h1 {
+        font-size: 2.2rem;
+      }
+      .container {
+        padding: 1.5rem 1rem;
+      }
+      .info-header h2 {
+        font-size: 1.8rem;
+      }
+    }
+
+    /* animasi smooth untuk semua */
+    .smooth-transition {
+      transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+
+    /* highlight tambahan */
+    .clickable-note {
+      color: #1a5f9c;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>EVOS ICAANZ</h1>
+    <div class="subhead">
+      <span>🧬 Pendidikan Anatomi Manusia · Interaktif</span>
+      <i>klik gambar → penjelasan</i>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="interactive-panel">
+      <!-- Kolom kiri: SVG tubuh manusia -->
+      <div class="figure-area">
+        <div class="figure-card">
+          <svg viewBox="0 0 300 520" xmlns="http://www.w3.org/2000/svg" version="1.1">
+            <!-- Background invisible -->
+            
+            <!-- KEPALA (Head) -->
+            <circle cx="150" cy="65" r="32" class="body-part" data-part="head" id="part-head" />
+            <!-- Telinga kecil (dekoratif) -->
+            <circle cx="117" cy="68" r="6" fill="#b3c7db" stroke="#2c577c" stroke-width="1.2" opacity="0.7" />
+            <circle cx="183" cy="68" r="6" fill="#b3c7db" stroke="#2c577c" stroke-width="1.2" opacity="0.7" />
+
+            <!-- LEHER (Neck) -->
+            <rect x="140" y="95" width="20" height="18" rx="6" class="body-part" data-part="neck" id="part-neck" />
+
+            <!-- DADA (Chest) -->
+            <rect x="105" y="113" width="90" height="85" rx="18" class="body-part" data-part="chest" id="part-chest" />
+
+            <!-- PERUT (Abdomen) -->
+            <rect x="105" y="198" width="90" height="75" rx="16" class="body-part" data-part="abdomen" id="part-abdomen" />
+
+            <!-- LENGAN KIRI (left arm) -->
+            <rect x="68" y="125" width="22" height="110" rx="12" class="body-part" data-part="left-arm" id="part-leftarm" />
+            <!-- LENGAN KANAN (right arm) -->
+            <rect x="210" y="125" width="22" height="110" rx="12" class="body-part" data-part="right-arm" id="part-rightarm" />
+
+            <!-- KAKI KIRI (left leg) -->
+            <rect x="118" y="290" width="24" height="125" rx="10" class="body-part" data-part="left-leg" id="part-leftleg" />
+            <!-- KAKI KANAN (right leg) -->
+            <rect x="158" y="290" width="24" height="125" rx="10" class="body-part" data-part="right-leg" id="part-rightleg" />
+
+            <!-- Sedikit detail: garis tengah badan -->
+            <line x1="150" y1="120" x2="150" y2="265" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="5 4" opacity="0.4" stroke-linecap="round" />
+
+            <!-- Label kecil penanda (opsional) -->
+            <text x="150" y="45" class="label-badge">KEPALA</text>
+            <text x="150" y="158" class="label-badge">DADA</text>
+            <text x="150" y="238" class="label-badge">PERUT</text>
+            <text x="79" y="185" class="label-badge" transform="rotate(-90,79,185)">LENGAN</text>
+            <text x="221" y="185" class="label-badge" transform="rotate(90,221,185)">LENGAN</text>
+            <text x="130" y="365" class="label-badge" transform="rotate(-90,130,365)">KAKI</text>
+            <text x="170" y="365" class="label-badge" transform="rotate(90,170,365)">KAKI</text>
+          </svg>
+        </div>
+        <div class="instruction">
+          Sentuh atau klik bagian tubuh untuk melihat penjelasan
+        </div>
+      </div>
+
+      <!-- Kolom kanan: Panel penjelasan -->
+      <div class="info-area">
+        <div class="info-card" id="infoPanel">
+          <div class="info-header">
+            <h2 id="partTitle">Selamat Datang</h2>
+            <span class="badge" id="partBadge">evos icaanz</span>
+          </div>
+          <div class="info-description" id="partDescription">
+            ✦ Klik salah satu bagian tubuh di samping ✦<br>
+            <span style="font-size:0.95rem; opacity:0.8;">Kepala, dada, perut, lengan, atau kaki.</span>
+          </div>
+          <div class="info-fact" id="partFact">
+            <span style="font-weight:500;">💡 Fakta singkat:</span> Tubuh manusia terdiri dari sekitar 206 tulang dan lebih dari 600 otot. Semua bekerja sama dengan luar biasa!
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Evos Icaanz · Belajar anatomi dengan cara menyenangkan</span>
+  </footer>
+
+  <script>
+    (function(){
+      "use strict";
+
+      // Data penjelasan lengkap untuk setiap bagian
+      const bodyPartsData = {
+        head: {
+          title: 'Kepala (Head)',
+          description: 'Kepala melindungi otak — pusat kendali tubuh. Di sini terdapat mata, telinga, hidung, dan mulut. Otak memproses informasi, pikiran, dan memori.',
+          fact: '🧠 Otak manusia mengandung sekitar 86 miliar neuron dan menggunakan 20% energi tubuh.'
+        },
+        neck: {
+          title: 'Leher (Neck)',
+          description: 'Leher menghubungkan kepala dengan batang tubuh. Di dalamnya terdapat tenggorokan (esofagus), trakea, kelenjar tiroid, dan tulang leher (servikal).',
+          fact: '🦴 Leher memiliki 7 tulang kecil (vertebra servikal) yang sangat fleksibel.'
+        },
+        chest: {
+          title: 'Dada (Chest/Thorax)',
+          description: 'Rongga dada melindungi jantung dan paru-paru. Jantung memompa darah ke seluruh tubuh, paru-paru mengambil oksigen dan mengeluarkan karbon dioksida.',
+          fact: '❤️ Jantung berdetak sekitar 100.000 kali per hari, memompa 7.500 liter darah!'
+        },
+        abdomen: {
+          title: 'Perut (Abdomen)',
+          description: 'Perut berisi lambung, usus, hati, pankreas, ginjal, dan organ pencernaan. Di sinilah makanan dicerna dan nutrisi diserap.',
+          fact: '🥗 Usus halus panjangnya bisa mencapai 6–7 meter pada orang dewasa.'
+        },
+        'left-arm': {
+          title: 'Lengan Kiri',
+          description: 'Lengan terdiri dari tulang lengan atas (humerus), hasta, dan pengumpil. Digunakan untuk mengangkat, memegang, dan beraktivitas.',
+          fact: '💪 Otot bisep dan trisep bekerja berlawanan untuk menekuk dan meluruskan siku.'
+        },
+        'right-arm': {
+          title: 'Lengan Kanan',
+          description: 'Lengan kanan (seperti lengan kiri) memungkinkan gerakan presisi. Kebanyakan orang dominan menggunakan tangan kanan.',
+          fact: '✋ Tangan manusia memiliki 27 tulang kecil yang memberi kelenturan luar biasa.'
+        },
+        'left-leg': {
+          title: 'Kaki Kiri',
+          description: 'Kaki menopang berat tubuh dan memungkinkan berjalan, berlari, melompat. Tulang paha (femur) adalah tulang terkuat dan terpanjang.',
+          fact: '🦵 Femur lebih kuat dari beton dengan berat yang sama!'
+        },
+        'right-leg': {
+          title: 'Kaki Kanan',
+          description: 'Kaki kanan bekerja bersama kaki kiri menjaga keseimbangan. Telapak kaki memiliki lengkungan alami yang meredam guncangan.',
+          fact: '👣 Setiap kaki memiliki 26 tulang, 33 sendi, dan lebih dari 100 otot/tendon.'
+        }
+      };
+
+      // Elemen DOM
+      const partTitleEl = document.getElementById('partTitle');
+      const partDescriptionEl = document.getElementById('partDescription');
+      const partFactEl = document.getElementById('partFact');
+      const partBadgeEl = document.getElementById('partBadge');
+      
+      // Semua elemen dengan class "body-part"
+      const bodyPartElements = document.querySelectorAll('.body-part');
+      
+      // Fungsi untuk menghapus class 'active' dari semua bagian
+      function removeActiveClass() {
+        bodyPartElements.forEach(el => el.classList.remove('active'));
+      }
+
+      // Fungsi untuk memperbarui panel info
+      function updateInfoPanel(partKey) {
+        const data = bodyPartsData[partKey];
+        if (!data) return;
+
+        // Animasi halus: tambah class sementara? (smooth via css)
+        partTitleEl.textContent = data.title;
+        partDescriptionEl.textContent = data.description;
+        partFactEl.innerHTML = `<span style="font-weight:500;">💡 Fakta singkat:</span> ${data.fact}`;
+        partBadgeEl.textContent = partKey.replace('-', ' ').toUpperCase();
+        
+        // Efek highlight: background info-card sedikit berubah (transien)
+        const infoCard = document.querySelector('.info-card');
+        infoCard.style.transition = 'box-shadow 0.2s, background 0.2s';
+        infoCard.style.background = '#fbfdff';
+        infoCard.style.boxShadow = '0 20px 30px -8px rgba(26, 95, 156, 0.12)';
+        setTimeout(() => {
+          infoCard.style.background = '#ffffff';
+          infoCard.style.boxShadow = '0 15px 30px -8px rgba(0, 30, 60, 0.06)';
+        }, 150);
+      }
+
+      // Event handler ketika bagian tubuh diklik
+      function handleBodyPartClick(event) {
+        const element = event.currentTarget;
+        const part = element.getAttribute('data-part');
+        
+        if (!part) return;
+        
+        // Hapus active dari semua, lalu tambahkan ke yang diklik
+        removeActiveClass();
+        element.classList.add('active');
+        
+        // Update panel dengan data sesuai part
+        updateInfoPanel(part);
+        
+        // Efek kecil haptic-like: tidak ada, tapi smooth
+      }
+
+      // Tambahkan event listener ke semua bagian tubuh
+      bodyPartElements.forEach(el => {
+        el.addEventListener('click', handleBodyPartClick);
+        // Untuk aksesibilitas keyboard (bisa difokus)
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', `Bagian tubuh: ${el.getAttribute('data-part')}`);
+        // Keyboard support: Enter / Space
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            el.click();
+          }
+        });
+      });
+
+      // Opsional: set default info (misal tampilkan kepala saat pertama kali)
+      // Tapi biarkan netral dulu. Bisa langsung auto-pilih kepala agar tidak kosong
+      // Cari elemen kepala
+      const headElement = document.querySelector('[data-part="head"]');
+      if (headElement) {
+        // Trigger click setelah load
+        setTimeout(() => {
+          headElement.click();
+        }, 80);
+      } else {
+        // fallback
+        console.warn('head element not found');
+      }
+
+      // Tambahan: agar ketika klik di luar tidak menghilangkan active?
+      // Tidak masalah, active tetap di bagian terakhir diklik.
+      // Bisa tambahkan reset? Tidak perlu.
+      
+      // Smooth hover dan transisi sudah ada di CSS
+      
+      // Menambahkan sedikit responsif sentuhan: saat tap di mobile, tetap smooth
+      
+      // Bonus: jika ada double click pada svg background tidak mengubah apa2
+      const svg = document.querySelector('svg');
+      svg.addEventListener('click', (e) => {
+        // jika klik langsung pada svg (bukan shape) abaikan
+        if (e.target === svg) {
+          // tidak melakukan apa2
+        }
+      });
+
+      // Pastikan badge sesuai
+      console.log('✨ Evos Icaanz · Anatomi Interaktif siap!');
+    })();
+  </script>
+
+  <!-- Tambahan styling micro-interaction -->
+  <style>
+    /* Perhalus tampilan */
+    .body-part {
+      transition: fill 0.2s, stroke 0.2s, filter 0.2s;
+    }
+    .info-card {
+      transition: background 0.2s ease, box-shadow 0.3s ease;
+    }
+    .figure-card svg {
+      user-select: none;
+    }
+    .body-part:focus-visible {
+      outline: 3px solid #1a5f9c;
+      outline-offset: 3px;
+    }
+    /* badge responsif */
+    @media (max-width: 480px) {
+      .info-header {
+        flex-wrap: wrap;
+      }
+      .badge {
+        margin-left: 0;
+      }
+    }
+  </style>
+</body>
+</html>
